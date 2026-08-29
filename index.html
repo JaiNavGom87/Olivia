@@ -57,6 +57,11 @@
   .section-title .emoji{font-size:22px;}
   .section-title::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px;}
   .section-hint{font-size:12.5px;color:var(--ink-soft);margin:-8px 0 14px;}
+  .subsection-title{
+    font-family:'Baloo 2',sans-serif;font-size:15.5px;color:var(--ink);
+    margin:18px 0 8px;display:flex;align-items:center;gap:6px;
+  }
+  .subsection-title:first-of-type{margin-top:4px;}
 
   /* ---------- Item card ---------- */
   .item{
@@ -133,6 +138,17 @@
     margin-bottom:20px;
   }
   .add-row-btn:hover{background:#e6ddf3;}
+
+  /* ---------- Guardar ---------- */
+  .save-bar{margin:30px 0 0;text-align:center;}
+  .save-btn{
+    background:var(--sky);color:#fff;border:none;border-radius:999px;padding:12px 26px;
+    font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;cursor:pointer;
+    transition:opacity .15s ease;
+  }
+  .save-btn:hover{opacity:.9;}
+  .save-btn:disabled{opacity:.6;cursor:default;}
+  .save-hint{font-size:11.5px;color:var(--ink-soft);margin:8px 0 0;}
 
   /* ---------- Informe final ---------- */
   .report-btn-wrap{margin:38px 0 18px;text-align:center;}
@@ -216,11 +232,27 @@
   <div class="section-title"><span class="emoji">🍼</span><h2>Alimentación</h2></div>
   <div id="section-alimentacion"></div>
 
-  <!-- ================= PAÑALES (dinámico) ================= -->
-  <div class="section-title"><span class="emoji">🧷</span><h2>Pañales</h2></div>
-  <p class="section-hint">Añade tantas líneas como queráis — útil si varias personas quieren traer pañales de tallas distintas.</p>
+  <!-- ================= HIGIENE Y PAÑALES (dinámico) ================= -->
+  <div class="section-title"><span class="emoji">🧴</span><h2>Higiene y pañales</h2></div>
+  <p class="section-hint">Añade tantas líneas como queráis en cada bloque — útil si varias personas quieren traer cantidades, marcas o tallas distintas.</p>
+
+  <h3 class="subsection-title">🧻 Toallitas húmedas</h3>
+  <div id="section-toallitas"></div>
+  <button class="add-row-btn" id="addToallitasBtn">✚ Añadir línea de toallitas</button>
+
+  <h3 class="subsection-title">🧴 Crema para el culito</h3>
+  <div id="section-crema"></div>
+  <button class="add-row-btn" id="addCremaBtn">✚ Añadir línea de crema</button>
+
+  <h3 class="subsection-title">🧷 Pañales</h3>
   <div id="section-panales"></div>
   <button class="add-row-btn" id="addDiaperBtn">✚ Añadir línea de pañales</button>
+
+  <!-- ================= GUARDAR ================= -->
+  <div class="save-bar">
+    <button class="save-btn" id="saveBtn">💾 Guardar cambios</button>
+    <p class="save-hint">Al guardar, cualquiera que abra este mismo enlace verá lo último que se guardó.</p>
+  </div>
 
   <!-- ================= INFORME FINAL ================= -->
   <div class="report-btn-wrap">
@@ -266,9 +298,9 @@ const DATA = {
       cat:"Mochila portabebé ergonómica",
       note:"Para tener las manos libres en casa y en paseos cortos.",
       models:[
-        {name:"Manduca XT", price:"120–150 € aprox.", desc:"Algodón orgánico, 3 posiciones de porteo, muy buena relación calidad-precio.", link:"https://www.amazon.es/s?k=Manduca+XT+mochila+portabebe"},
-        {name:"Ergobaby Embrace", price:"100–130 € aprox.", desc:"Pensada para recién nacido, tejido suave tipo muselina, ideal para climas cálidos.", link:"https://www.amazon.es/s?k=Ergobaby+Embrace"},
-        {name:"Kinderkraft Nino", price:"50–70 € aprox.", desc:"Opción económica para empezar a portear sin gran inversión.", link:"https://www.amazon.es/s?k=Kinderkraft+Nino+mochila"}
+        {name:"Koala Babycare Fular Portabebés Cuddle Band", price:"45–55 € aprox.", desc:"Fular preformado, tan fácil de poner como una camiseta. Respaldo ergonómico y transpirable con soporte de cadera certificado IHDI. Recién nacido hasta 9 kg.", link:"https://www.amazon.es/s?k=Koala+Babycare+Cuddle+Band"},
+        {name:"Koala Babycare Cuddle Wrap (sin nudos)", price:"50–60 € aprox.", desc:"Fular elástico sin nudos, 100% algodón, homologado hasta 15 kg — permite seguir porteando más allá de los primeros meses.", link:"https://www.amazon.es/s?k=Koala+Babycare+Cuddle+Wrap"},
+        {name:"Ergobaby Omni 360 (similar calidad-precio)", price:"170–200 € aprox.", desc:"Alternativa de mochila estructurada y ergonómica, con posición de piernas en M desde el nacimiento, para quien prefiera un portabebés rígido en vez de un fular.", link:"https://www.amazon.es/s?k=Ergobaby+Omni+360"}
       ]
     }
   ],
@@ -286,9 +318,8 @@ const DATA = {
       cat:"Bañera para bebé",
       note:"Desde que cae el cordón umbilical y el pediatra da el visto bueno para el primer baño.",
       models:[
-        {name:"Stokke Flexi Bath", price:"60–90 € aprox.", desc:"Diseño plegable y elegante, se adapta al crecimiento del bebé y ocupa poco al guardarla.", link:"https://www.amazon.es/s?k=Stokke+Flexi+Bath"},
-        {name:"Chicco Cuddle & Bubble", price:"60–80 € aprox.", desc:"Bañera con cambiador incorporado y plegable — muy práctica para pisos pequeños.", link:"https://www.amazon.es/s?k=Chicco+Cuddle+%26+Bubble+banera"},
-        {name:"Jané Flip", price:"80–110 € aprox.", desc:"Bañera con cambiador incorporado y plegable, muy buena relación calidad-precio.", link:"https://www.amazon.es/s?k=Jane+Flip+banera+cambiador"}
+        {name:"Jané Flip", price:"80–110 € aprox.", desc:"Bañera evolutiva con cambiador incorporado y plegable, muy buena relación calidad-precio y ocupa poco al guardarla.", link:"https://www.amazon.es/s?k=Jane+Flip+banera+cambiador"},
+        {name:"Jané Oasis", price:"90–120 € aprox.", desc:"Bañera evolutiva con soporte y hamaca integrada, pensada para acompañar el baño desde recién nacido con más comodidad para la espalda de quien baña al bebé.", link:"https://www.amazon.es/s?k=Jane+Oasis+banera"}
       ]
     }
   ],
@@ -306,8 +337,8 @@ const DATA = {
       cat:"Trona evolutiva",
       note:"Para cuando empiece la alimentación complementaria, sobre los 6 meses.",
       models:[
-        {name:"Stokke Tripp Trapp", price:"200–250 € aprox.", desc:"La trona evolutiva de referencia — crece con el niño desde bebé hasta la edad adulta.", link:"https://www.amazon.es/s?k=Stokke+Tripp+Trapp"},
-        {name:"IKEA Antilop", price:"20–25 € aprox.", desc:"La opción económica de siempre: sencilla, fácil de limpiar y muy resistente.", link:"https://www.ikea.com/es/es/search/?q=antilop"}
+        {name:"Jané Noah", price:"~219 € aprox.", desc:"Trona evolutiva de madera de haya, acompaña desde los 6 meses hasta la edad adulta (hasta 100 kg). Bandeja extraíble apta para lavavajillas.", link:"https://www.amazon.es/s?k=Jane+Noah+trona+evolutiva"},
+        {name:"Jané Activa Evo", price:"130–160 € aprox.", desc:"Trona convertible 2 en 1 en mesa y silla, con 4 inclinaciones de respaldo y 3 posiciones de bandeja — buena relación calidad-precio dentro de la gama Jané.", link:"https://www.amazon.es/s?k=Jane+Activa+Evo+trona"}
       ]
     }
   ],
@@ -324,20 +355,40 @@ const DATA = {
       cat:"Sacaleches eléctrico",
       note:"Para quien vaya a extraerse leche de forma regular.",
       models:[
-        {name:"Philips Avent Confort Single", price:"50–70 € aprox.", desc:"Fiable, sencillo y con muy buena relación calidad-precio para uso diario.", link:"https://www.amazon.es/s?k=Philips+Avent+Confort+Single+sacaleches"},
-        {name:"Medela Swing Flex", price:"150–180 € aprox.", desc:"Embudo flexible que se adapta mejor al pecho — opción premium muy recomendada por matronas.", link:"https://www.amazon.es/s?k=Medela+Swing+Flex"}
+        {name:"Elvie Stride", price:"~199 € aprox.", desc:"Sacaleches eléctrico de grado hospitalario, manos libres, se lleva dentro del sujetador — ultrasilencioso y controlable por app. La opción premium más práctica del mercado.", link:"https://www.amazon.es/s?k=Elvie+Stride+sacaleches"},
+        {name:"Elvie Stride Doble", price:"~349 € aprox.", desc:"Versión doble del Elvie Stride, para extraer de ambos pechos a la vez y reducir el tiempo de extracción.", link:"https://www.amazon.es/s?k=Elvie+Stride+Doble+sacaleches"}
+      ]
+    },
+    {
+      cat:"Bolsas de almacenamiento de leche materna",
+      note:"Para congelar y conservar la leche extraída con el sacaleches.",
+      models:[
+        {name:"Bolsas de leche materna Meleda", price:"10–15 € aprox. por caja", desc:"Bolsas de un solo uso con doble cierre antifugas y costuras termoselladas, con escala graduada para dosificar la cantidad exacta.", link:"https://www.amazon.es/s?k=bolsas+leche+materna+Meleda"}
       ]
     }
   ]
 };
 
+/* Catálogo de productos para las líneas de toallitas (dinámicas, con cantidad editable) */
+const TOALLITAS_PRODUCTS = [
+  {name:"Dodot Sensitive Toallitas", price:"~2,50 € aprox./paquete (54 uds)", desc:"Toallitas sin perfume ni alcohol, aptas desde el primer día, testadas dermatológicamente para pieles sensibles.", link:"https://www.amazon.es/s?k=Dodot+Sensitive+toallitas"},
+  {name:"WaterWipes Toallitas", price:"~4–5 € aprox./paquete (60 uds)", desc:"99,9% agua y sin químicos ni perfume — la opción de referencia para piel muy sensible o atópica.", link:"https://www.amazon.es/s?k=WaterWipes+toallitas"}
+];
+
+/* Catálogo de productos para las líneas de crema (dinámicas, con cantidad editable) */
+const CREMA_PRODUCTS = [
+  {name:"Weleda Crema de Caléndula para el Culito", price:"9–12 € aprox.", desc:"Crema natural con caléndula, muy usada por matronas para el cuidado diario y la irritación leve del pañal.", link:"https://www.amazon.es/s?k=Weleda+crema+caléndula+culito"},
+  {name:"Mustela Crema Cambio de Pañal 1-2-3", price:"10–13 € aprox.", desc:"Fórmula específica para casos de irritación intensa (dermatitis del pañal), muy recomendada por pediatras.", link:"https://www.amazon.es/s?k=Mustela+crema+cambio+de+pañal"}
+];
+
 /* Unidades aproximadas por paquete estándar, según marca y talla (editable por el usuario) */
 const DIAPER_UNITS = {
+  dodot_sensitive: {"0":28, "1":44, "2":50, "3":44, "4":40, "5":38, "6":36},
   dodot:  {"0":30, "1":50, "2":56, "3":50, "4":44, "5":42, "6":40},
   lupilu: {"0":30, "1":44, "2":56, "3":56, "4":50, "5":50, "6":44},
   otra:   {"0":30, "1":48, "2":50, "3":48, "4":44, "5":42, "6":40}
 };
-const DIAPER_BRAND_LABEL = {dodot:"Dodot", lupilu:"Lupilu (Lidl)", otra:"Otra marca"};
+const DIAPER_BRAND_LABEL = {dodot_sensitive:"Dodot Sensitive", dodot:"Dodot", lupilu:"Lupilu (Lidl)", otra:"Otra marca"};
 
 function el(tag, cls, html){
   const e = document.createElement(tag);
@@ -352,16 +403,21 @@ let diaperCounter = 0;
 const diaperState = {};  // rowId -> {type:'diaper', checked, size, brand, packs, unitsPerPack, buyer}
 
 /* ===================== ARTÍCULOS FIJOS ===================== */
-function buildItem(sectionId, itemData){
+function buildItem(sectionId, itemData, saved){
   const id = "item_" + (itemCounter++);
-  state[id] = {type:"gift", checked:false, modelIndex:0, buyer:"", cat:itemData.cat, models:itemData.models};
+  const initChecked = !!(saved && saved.checked);
+  const initModelIndex = (saved && typeof saved.modelIndex === "number" && itemData.models[saved.modelIndex]) ? saved.modelIndex : 0;
+  const initBuyer = (saved && saved.buyer) ? saved.buyer : "";
+  state[id] = {type:"gift", checked:initChecked, modelIndex:initModelIndex, buyer:initBuyer, cat:itemData.cat, models:itemData.models};
 
   const card = el("div","item");
   card.id = id;
+  if(initChecked) card.classList.add("done");
 
   const head = el("div","item-head");
   const btn = el("button","check-btn","✓");
   btn.setAttribute("aria-label","Marcar como reservado");
+  if(initChecked) btn.classList.add("checked");
   btn.onclick = () => {
     state[id].checked = !state[id].checked;
     btn.classList.toggle("checked", state[id].checked);
@@ -385,6 +441,7 @@ function buildItem(sectionId, itemData){
     opt.value = i;
     select.appendChild(opt);
   });
+  select.value = initModelIndex;
   modelField.appendChild(select);
 
   const meta = el("div","model-meta");
@@ -412,6 +469,7 @@ function buildItem(sectionId, itemData){
   const buyerInput = el("input");
   buyerInput.type = "text";
   buyerInput.placeholder = "Nombre (ej. Gertrudis, los abuelos...)";
+  buyerInput.value = initBuyer;
   buyerInput.oninput = () => { state[id].buyer = buyerInput.value; };
   buyerField.appendChild(buyerInput);
 
@@ -422,17 +480,67 @@ function buildItem(sectionId, itemData){
   document.getElementById(sectionId).appendChild(card);
 }
 
-Object.keys(DATA).forEach(sectionId => {
-  DATA[sectionId].forEach(itemData => buildItem(sectionId, itemData));
-});
+const STORAGE_KEY = "olivia-lista-regalos-estado";
+
+async function loadSavedState(){
+  try{
+    if(!window.storage) return null;
+    const res = await window.storage.get(STORAGE_KEY, true);
+    if(res && res.value) return JSON.parse(res.value);
+  }catch(e){ /* no hay estado guardado todavía, o el storage no está disponible aquí */ }
+  return null;
+}
+
+async function initList(){
+  const saved = await loadSavedState();
+  const giftSaved = (saved && Array.isArray(saved.gifts)) ? saved.gifts : null;
+  let gi = 0;
+  Object.keys(DATA).forEach(sectionId => {
+    DATA[sectionId].forEach(itemData => {
+      buildItem(sectionId, itemData, giftSaved ? giftSaved[gi] : null);
+      gi++;
+    });
+  });
+
+  const toallitasSaved = (saved && Array.isArray(saved.toallitas) && saved.toallitas.length) ? saved.toallitas : null;
+  if(toallitasSaved){
+    toallitasSaved.forEach(t => addProductRow("toallitas", t));
+  } else {
+    addProductRow("toallitas");
+  }
+
+  const cremaSaved = (saved && Array.isArray(saved.crema) && saved.crema.length) ? saved.crema : null;
+  if(cremaSaved){
+    cremaSaved.forEach(c => addProductRow("crema", c));
+  } else {
+    addProductRow("crema");
+  }
+
+  const diaperSaved = (saved && Array.isArray(saved.diapers) && saved.diapers.length) ? saved.diapers : null;
+  if(diaperSaved){
+    diaperSaved.forEach(d => addDiaperRow(d));
+  } else {
+    addDiaperRow(); // primera línea ya visible por defecto
+  }
+  updateProgress();
+}
+initList();
 
 /* ===================== PAÑALES (bloques dinámicos) ===================== */
-function addDiaperRow(){
+function addDiaperRow(saved){
   const id = "diaper_" + (diaperCounter++);
-  diaperState[id] = {type:"diaper", checked:false, size:"1", brand:"dodot", packs:1, unitsPerPack:DIAPER_UNITS.dodot["1"], buyer:""};
+  const initChecked = !!(saved && saved.checked);
+  const initSize = (saved && saved.size) ? saved.size : "1";
+  const initBrand = (saved && saved.brand && DIAPER_BRAND_LABEL[saved.brand]) ? saved.brand : "dodot_sensitive";
+  const initPacks = (saved && saved.packs) ? saved.packs : 1;
+  const initBuyer = (saved && saved.buyer) ? saved.buyer : "";
+  const initUnits = DIAPER_UNITS[initBrand][initSize]; // siempre calculado a partir del modelo, nunca editable
+
+  diaperState[id] = {type:"diaper", checked:initChecked, size:initSize, brand:initBrand, packs:initPacks, unitsPerPack:initUnits, buyer:initBuyer};
 
   const row = el("div","diaper-row");
   row.id = id;
+  if(initChecked) row.classList.add("done");
 
   const removeBtn = el("button","remove-row","✕");
   removeBtn.setAttribute("aria-label","Eliminar esta línea");
@@ -442,6 +550,7 @@ function addDiaperRow(){
   const head = el("div","item-head");
   const btn = el("button","check-btn","✓");
   btn.setAttribute("aria-label","Marcar como reservado");
+  if(initChecked) btn.classList.add("checked");
   btn.onclick = () => {
     diaperState[id].checked = !diaperState[id].checked;
     btn.classList.toggle("checked", diaperState[id].checked);
@@ -466,7 +575,7 @@ function addDiaperRow(){
     opt.value = s;
     sizeSelect.appendChild(opt);
   });
-  sizeSelect.value = "1";
+  sizeSelect.value = initSize;
   sizeField.appendChild(sizeSelect);
   grid.appendChild(sizeField);
 
@@ -479,6 +588,7 @@ function addDiaperRow(){
     opt.value = b;
     brandSelect.appendChild(opt);
   });
+  brandSelect.value = initBrand;
   brandField.appendChild(brandSelect);
   grid.appendChild(brandField);
 
@@ -486,16 +596,16 @@ function addDiaperRow(){
   const packsField = el("div","field");
   packsField.appendChild(el("label", null, "Nº de paquetes"));
   const packsInput = el("input");
-  packsInput.type = "number"; packsInput.min = "1"; packsInput.value = "1";
+  packsInput.type = "number"; packsInput.min = "1"; packsInput.value = String(initPacks);
   packsField.appendChild(packsInput);
   grid.appendChild(packsField);
 
-  // Uds por paquete (auto, editable)
+  // Uds por paquete: calculado automáticamente según marca+talla, no editable
   const unitsField = el("div","field");
   unitsField.appendChild(el("label", null, "Uds. por paquete"));
-  const unitsInput = el("input");
-  unitsInput.type = "number"; unitsInput.min = "1"; unitsInput.value = DIAPER_UNITS.dodot["1"];
-  unitsField.appendChild(unitsInput);
+  const unitsDisplay = el("div", null, initUnits + " uds.");
+  unitsDisplay.style.cssText = "font-family:'IBM Plex Mono',monospace;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--butter-tint);color:#7a5b12;font-weight:700;";
+  unitsField.appendChild(unitsDisplay);
   grid.appendChild(unitsField);
 
   // Total calculado
@@ -513,6 +623,7 @@ function addDiaperRow(){
   const buyerInput = el("input");
   buyerInput.type = "text";
   buyerInput.placeholder = "Nombre (ej. tíos, compañeros de trabajo...)";
+  buyerInput.value = initBuyer;
   buyerField.appendChild(buyerInput);
   grid.appendChild(buyerField);
 
@@ -521,39 +632,148 @@ function addDiaperRow(){
 
   function refreshTotal(){
     const packs = Math.max(1, parseInt(packsInput.value) || 1);
-    const units = Math.max(1, parseInt(unitsInput.value) || 1);
+    const units = DIAPER_UNITS[brandSelect.value][sizeSelect.value]; // siempre sacado del modelo
     diaperState[id].size = sizeSelect.value;
     diaperState[id].brand = brandSelect.value;
     diaperState[id].packs = packs;
     diaperState[id].unitsPerPack = units;
+    unitsDisplay.textContent = units + " uds.";
     totalValue.textContent = (packs * units) + " pañales (" + packs + " paquete" + (packs>1?"s":"") + " × " + units + ")";
   }
 
-  sizeSelect.onchange = () => {
-    unitsInput.value = DIAPER_UNITS[brandSelect.value][sizeSelect.value];
-    refreshTotal();
-  };
-  brandSelect.onchange = () => {
-    unitsInput.value = DIAPER_UNITS[brandSelect.value][sizeSelect.value];
-    refreshTotal();
-  };
+  sizeSelect.onchange = refreshTotal;
+  brandSelect.onchange = refreshTotal;
   packsInput.oninput = refreshTotal;
-  unitsInput.oninput = refreshTotal;
   buyerInput.oninput = () => { diaperState[id].buyer = buyerInput.value; };
 
   refreshTotal();
 }
 
 document.getElementById("addDiaperBtn").onclick = () => { addDiaperRow(); updateProgress(); };
-addDiaperRow(); // primera línea ya visible
+
+/* ===================== TOALLITAS Y CREMA (bloques dinámicos con producto + cantidad) ===================== */
+let toallitasCounter = 0;
+const toallitasState = {};   // rowId -> {type:'toallitas', checked, productIndex, qty, buyer}
+let cremaCounter = 0;
+const cremaState = {};       // rowId -> {type:'crema', checked, productIndex, qty, buyer}
+
+const ROW_TYPES = {
+  toallitas: {get counter(){return toallitasCounter;}, incCounter(){return toallitasCounter++;}, state:toallitasState, containerId:"section-toallitas", products:TOALLITAS_PRODUCTS, label:"Toallitas", qtyLabel:"Nº de paquetes"},
+  crema:     {get counter(){return cremaCounter;}, incCounter(){return cremaCounter++;}, state:cremaState, containerId:"section-crema", products:CREMA_PRODUCTS, label:"Crema", qtyLabel:"Nº de unidades"}
+};
+
+function addProductRow(typeKey, saved){
+  const cfg = ROW_TYPES[typeKey];
+  const id = typeKey + "_" + cfg.incCounter();
+  const initChecked = !!(saved && saved.checked);
+  const initProductIndex = (saved && typeof saved.productIndex === "number" && cfg.products[saved.productIndex]) ? saved.productIndex : 0;
+  const initQty = (saved && saved.qty) ? saved.qty : 1;
+  const initBuyer = (saved && saved.buyer) ? saved.buyer : "";
+
+  cfg.state[id] = {type:typeKey, checked:initChecked, productIndex:initProductIndex, qty:initQty, buyer:initBuyer};
+
+  const row = el("div","diaper-row");
+  row.id = id;
+  if(initChecked) row.classList.add("done");
+
+  const removeBtn = el("button","remove-row","✕");
+  removeBtn.setAttribute("aria-label","Eliminar esta línea");
+  removeBtn.onclick = () => { row.remove(); delete cfg.state[id]; updateProgress(); };
+  row.appendChild(removeBtn);
+
+  const head = el("div","item-head");
+  const btn = el("button","check-btn","✓");
+  btn.setAttribute("aria-label","Marcar como reservado");
+  if(initChecked) btn.classList.add("checked");
+  btn.onclick = () => {
+    cfg.state[id].checked = !cfg.state[id].checked;
+    btn.classList.toggle("checked", cfg.state[id].checked);
+    row.classList.toggle("done", cfg.state[id].checked);
+    updateProgress();
+  };
+  const titles = el("div");
+  titles.appendChild(el("h3", null, cfg.label));
+  titles.appendChild(el("div","cat-note","Elige el producto y la cantidad que traerás."));
+  head.appendChild(btn);
+  head.appendChild(titles);
+  row.appendChild(head);
+
+  const grid = el("div","diaper-grid");
+
+  // Producto
+  const prodField = el("div","field");
+  prodField.appendChild(el("label", null, "Producto"));
+  const prodSelect = el("select");
+  cfg.products.forEach((p,i) => {
+    const opt = el("option", null, p.name);
+    opt.value = i;
+    prodSelect.appendChild(opt);
+  });
+  prodSelect.value = initProductIndex;
+  prodField.appendChild(prodSelect);
+  grid.appendChild(prodField);
+
+  // Cantidad
+  const qtyField = el("div","field");
+  qtyField.appendChild(el("label", null, cfg.qtyLabel));
+  const qtyInput = el("input");
+  qtyInput.type = "number"; qtyInput.min = "1"; qtyInput.value = String(initQty);
+  qtyField.appendChild(qtyInput);
+  grid.appendChild(qtyField);
+
+  // Info del producto elegido (precio + enlace)
+  const infoWrap = el("div","diaper-total");
+  infoWrap.style.gridColumn = "1/-1";
+  const infoPrice = el("span", null, "");
+  const infoLink = el("a","buy-link","Comprar ↗");
+  infoLink.target = "_blank"; infoLink.rel = "noopener";
+  infoWrap.appendChild(infoPrice);
+  infoWrap.appendChild(infoLink);
+  grid.appendChild(infoWrap);
+
+  // Quién lo trae
+  const buyerField = el("div","field");
+  buyerField.style.gridColumn = "1/-1";
+  buyerField.appendChild(el("label", null, "¿Quién lo trae?"));
+  const buyerInput = el("input");
+  buyerInput.type = "text";
+  buyerInput.placeholder = "Nombre (ej. tíos, compañeros de trabajo...)";
+  buyerInput.value = initBuyer;
+  buyerField.appendChild(buyerInput);
+  grid.appendChild(buyerField);
+
+  row.appendChild(grid);
+  document.getElementById(cfg.containerId).appendChild(row);
+
+  function refreshInfo(){
+    const p = cfg.products[prodSelect.value];
+    const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+    cfg.state[id].productIndex = Number(prodSelect.value);
+    cfg.state[id].qty = qty;
+    infoPrice.textContent = p.price + (qty > 1 ? " × " + qty + " ud." : "");
+    infoLink.href = p.link;
+  }
+  prodSelect.onchange = refreshInfo;
+  qtyInput.oninput = refreshInfo;
+  buyerInput.oninput = () => { cfg.state[id].buyer = buyerInput.value; };
+
+  refreshInfo();
+}
+
+document.getElementById("addToallitasBtn").onclick = () => { addProductRow("toallitas"); updateProgress(); };
+document.getElementById("addCremaBtn").onclick = () => { addProductRow("crema"); updateProgress(); };
 
 /* ===================== PROGRESO ===================== */
 function updateProgress(){
   const giftIds = Object.keys(state);
   const diaperIds = Object.keys(diaperState);
-  const total = giftIds.length + diaperIds.length;
+  const toallitasIds = Object.keys(toallitasState);
+  const cremaIds = Object.keys(cremaState);
+  const total = giftIds.length + diaperIds.length + toallitasIds.length + cremaIds.length;
   const done = giftIds.filter(id => state[id].checked).length
-             + diaperIds.filter(id => diaperState[id].checked).length;
+             + diaperIds.filter(id => diaperState[id].checked).length
+             + toallitasIds.filter(id => toallitasState[id].checked).length
+             + cremaIds.filter(id => cremaState[id].checked).length;
   document.getElementById("progressCount").textContent = done + " / " + total;
   document.getElementById("progressFill").style.width = (total ? (done/total*100) : 0) + "%";
 }
@@ -564,8 +784,10 @@ document.getElementById("reportBtn").onclick = () => {
   const panel = document.getElementById("reportPanel");
   const giftRows = Object.values(state).filter(s => s.checked);
   const diaperRows = Object.values(diaperState).filter(s => s.checked);
+  const toallitasRows = Object.values(toallitasState).filter(s => s.checked);
+  const cremaRows = Object.values(cremaState).filter(s => s.checked);
 
-  if(giftRows.length === 0 && diaperRows.length === 0){
+  if(giftRows.length === 0 && diaperRows.length === 0 && toallitasRows.length === 0 && cremaRows.length === 0){
     panel.innerHTML = "<h3>📋 Informe de regalos reservados</h3><p class='report-empty'>Todavía no hay nada marcado como reservado.</p>";
     panel.classList.add("visible");
     return;
@@ -579,6 +801,24 @@ document.getElementById("reportBtn").onclick = () => {
       + "<td data-label='Marca / modelo'>" + model.name + "</td>"
       + "<td data-label='Quién lo trae'>" + (r.buyer || "—") + "</td>"
       + "<td data-label='Cantidad'>1 ud. (" + model.price + ")</td>"
+      + "</tr>";
+  });
+  toallitasRows.forEach(r => {
+    const p = TOALLITAS_PRODUCTS[r.productIndex];
+    rowsHtml += "<tr>"
+      + "<td data-label='Elemento'>Toallitas</td>"
+      + "<td data-label='Marca / modelo'>" + p.name + "</td>"
+      + "<td data-label='Quién lo trae'>" + (r.buyer || "—") + "</td>"
+      + "<td data-label='Cantidad'>" + r.qty + " paquete" + (r.qty>1?"s":"") + "</td>"
+      + "</tr>";
+  });
+  cremaRows.forEach(r => {
+    const p = CREMA_PRODUCTS[r.productIndex];
+    rowsHtml += "<tr>"
+      + "<td data-label='Elemento'>Crema culito</td>"
+      + "<td data-label='Marca / modelo'>" + p.name + "</td>"
+      + "<td data-label='Quién lo trae'>" + (r.buyer || "—") + "</td>"
+      + "<td data-label='Cantidad'>" + r.qty + " ud" + (r.qty>1?"s.":".") + "</td>"
       + "</tr>";
   });
   diaperRows.forEach(r => {
@@ -595,6 +835,29 @@ document.getElementById("reportBtn").onclick = () => {
     + "<tbody>" + rowsHtml + "</tbody></table>";
   panel.classList.add("visible");
   panel.scrollIntoView({behavior:"smooth", block:"start"});
+};
+
+/* ===================== GUARDAR (persistente y compartido) ===================== */
+document.getElementById("saveBtn").onclick = async () => {
+  const saveBtn = document.getElementById("saveBtn");
+  const originalLabel = "💾 Guardar cambios";
+  const payload = JSON.stringify({
+    gifts: Object.values(state).map(s => ({checked:s.checked, modelIndex:s.modelIndex, buyer:s.buyer})),
+    toallitas: Object.values(toallitasState).map(s => ({checked:s.checked, productIndex:s.productIndex, qty:s.qty, buyer:s.buyer})),
+    crema: Object.values(cremaState).map(s => ({checked:s.checked, productIndex:s.productIndex, qty:s.qty, buyer:s.buyer})),
+    diapers: Object.values(diaperState).map(s => ({checked:s.checked, size:s.size, brand:s.brand, packs:s.packs, unitsPerPack:s.unitsPerPack, buyer:s.buyer}))
+  });
+
+  saveBtn.disabled = true;
+  saveBtn.textContent = "Guardando…";
+  try{
+    if(!window.storage) throw new Error("storage no disponible");
+    const result = await window.storage.set(STORAGE_KEY, payload, true);
+    saveBtn.textContent = result ? "✓ Guardado" : "⚠ No se pudo guardar";
+  }catch(e){
+    saveBtn.textContent = "⚠ No se pudo guardar aquí";
+  }
+  setTimeout(() => { saveBtn.textContent = originalLabel; saveBtn.disabled = false; }, 2200);
 };
 </script>
 </body>
