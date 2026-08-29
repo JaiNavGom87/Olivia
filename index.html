@@ -263,6 +263,10 @@
   <footer>Hecho con <span class="heart">♥</span> para la llegada de Olivia. Los precios son orientativos y pueden variar según tienda y ofertas.</footer>
 </div>
 
+<!-- Firebase: hace que "Guardar cambios" sea compartido por todo el que abra el enlace (ver instrucciones de configuración) -->
+<script src="https://www.gstatic.com/firebasejs/12.17.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.17.1/firebase-database-compat.js"></script>
+
 <script>
 /* ===================== DATOS DE ARTÍCULOS FIJOS ===================== */
 const DATA = {
@@ -480,15 +484,48 @@ function buildItem(sectionId, itemData, saved){
   document.getElementById(sectionId).appendChild(card);
 }
 
+/* ===================== FIREBASE (guardado compartido) =====================
+   window.storage SOLO existe dentro de un artefacto de Claude.ai — por eso
+   fallaba el guardado en GitHub Pages. Firebase Realtime Database sí funciona
+   en cualquier web estática. Pasos para activarlo (gratis, ~10 min):
+   1) Ve a https://console.firebase.google.com y crea un proyecto.
+   2) Menú lateral > Realtime Database > "Crear base de datos" > modo de prueba.
+   3) Configuración del proyecto (engranaje) > pestaña "General" > "Tus apps"
+      > icono "</>" (Web) > regístrala y copia el objeto firebaseConfig.
+   4) Pega esos valores aquí abajo, sustituyendo cada "PEGA_AQUI_...".
+   5) En Realtime Database > pestaña "Reglas", pon:
+      { "rules": { ".read": true, ".write": true } }  y publica.
+*/
+const firebaseConfig = {
+  apiKey: "PEGA_AQUI_apiKey",
+  authDomain: "PEGA_AQUI_authDomain",
+  databaseURL: "PEGA_AQUI_databaseURL",
+  projectId: "PEGA_AQUI_projectId",
+  storageBucket: "PEGA_AQUI_storageBucket",
+  messagingSenderId: "PEGA_AQUI_messagingSenderId",
+  appId: "PEGA_AQUI_appId"
+};
+
+let db = null;
+try{
+  if(firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("PEGA_AQUI")){
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+  }
+}catch(e){ console.error("No se pudo inicializar Firebase:", e); }
+
 const STORAGE_KEY = "olivia-lista-regalos-estado";
 
 async function loadSavedState(){
+  if(!db) return null; // Firebase todavía no configurado: la lista funciona igual, solo sin guardado compartido
   try{
-    if(!window.storage) return null;
-    const res = await window.storage.get(STORAGE_KEY, true);
-    if(res && res.value) return JSON.parse(res.value);
-  }catch(e){ /* no hay estado guardado todavía, o el storage no está disponible aquí */ }
-  return null;
+    const snap = await db.ref(STORAGE_KEY).once("value");
+    const val = snap.val();
+    return val ? JSON.parse(val) : null;
+  }catch(e){
+    console.error("No se pudo cargar el estado guardado:", e);
+    return null;
+  }
 }
 
 async function initList(){
@@ -848,14 +885,20 @@ document.getElementById("saveBtn").onclick = async () => {
     diapers: Object.values(diaperState).map(s => ({checked:s.checked, size:s.size, brand:s.brand, packs:s.packs, unitsPerPack:s.unitsPerPack, buyer:s.buyer}))
   });
 
+  if(!db){
+    saveBtn.textContent = "⚠ Falta configurar Firebase";
+    setTimeout(() => { saveBtn.textContent = originalLabel; }, 2600);
+    return;
+  }
+
   saveBtn.disabled = true;
   saveBtn.textContent = "Guardando…";
   try{
-    if(!window.storage) throw new Error("storage no disponible");
-    const result = await window.storage.set(STORAGE_KEY, payload, true);
-    saveBtn.textContent = result ? "✓ Guardado" : "⚠ No se pudo guardar";
+    await db.ref(STORAGE_KEY).set(payload);
+    saveBtn.textContent = "✓ Guardado";
   }catch(e){
-    saveBtn.textContent = "⚠ No se pudo guardar aquí";
+    console.error("Error al guardar:", e);
+    saveBtn.textContent = "⚠ No se pudo guardar";
   }
   setTimeout(() => { saveBtn.textContent = originalLabel; saveBtn.disabled = false; }, 2200);
 };
