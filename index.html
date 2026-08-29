@@ -496,19 +496,19 @@ function buildItem(sectionId, itemData, saved){
    5) En Realtime Database > pestaña "Reglas", pon:
       { "rules": { ".read": true, ".write": true } }  y publica.
 */
-const firebaseConfig = {
-  apiKey: "PEGA_AQUI_apiKey",
-  authDomain: "PEGA_AQUI_authDomain",
-  databaseURL: "PEGA_AQUI_databaseURL",
-  projectId: "PEGA_AQUI_projectId",
-  storageBucket: "PEGA_AQUI_storageBucket",
-  messagingSenderId: "PEGA_AQUI_messagingSenderId",
-  appId: "PEGA_AQUI_appId"
+const firebaseConfig = {apiKey: "AIzaSyDwmaVk2kI2Y6eaELfiRNXXMq7Lqj-DgYI",
+  authDomain: "olivia-lista.firebaseapp.com",
+  databaseURL: "https://olivia-lista-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "olivia-lista",
+  storageBucket: "olivia-lista.firebasestorage.app",
+  messagingSenderId: "32469133969",
+  appId: "1:32469133969:web:88fdff98a3151efd6aed30",
+  measurementId: "G-8THQ3WM6QH"
 };
 
 let db = null;
 try{
-  if(firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("PEGA_AQUI")){
+  if(firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith(    )){
     firebase.initializeApp(firebaseConfig);
     db = firebase.database();
   }
