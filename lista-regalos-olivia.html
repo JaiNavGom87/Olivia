@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista de Regalos para Olivia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF7EF;
+    --ink:#332F2A;
+    --ink-soft:#6b6459;
+    --line:#E7DFCE;
+    --card:#FFFFFF;
+    --mint:#8FBFA8;
+    --mint-tint:#E6F1EA;
+    --butter:#F0C868;
+    --butter-tint:#FCF2D9;
+    --coral:#E8917B;
+    --coral-tint:#FBE9E2;
+    --lav:#A99AC7;
+    --lav-tint:#EFEAF6;
+    --sky:#7FAFC9;
+    --sky-tint:#E7F1F6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Nunito',sans-serif;font-size:15px;line-height:1.5;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:18px 16px 60px;position:relative;}
+
+  /* ---------- Header ---------- */
+  header{position:relative;text-align:center;padding:26px 10px 20px;overflow:visible;}
+  .doodle{position:absolute;opacity:.9;}
+  h1{
+    font-family:'Baloo 2',sans-serif;font-weight:700;
+    font-size:clamp(30px,8vw,46px);margin:6px 0 4px;color:var(--ink);
+    letter-spacing:.5px;
+  }
+  h1 .name{color:var(--coral);position:relative;}
+  .subtitle{color:var(--ink-soft);font-size:14px;max-width:46ch;margin:0 auto;}
+
+  .progress-wrap{
+    margin:18px auto 0;max-width:420px;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:6px 6px 6px 14px;display:flex;align-items:center;gap:10px;
+  }
+  .progress-label{font-size:12px;color:var(--ink-soft);white-space:nowrap;font-weight:700;}
+  .progress-track{flex:1;height:10px;background:var(--mint-tint);border-radius:999px;overflow:hidden;}
+  .progress-fill{height:100%;width:0%;background:var(--mint);transition:width .3s ease;}
+  .progress-count{font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--butter-tint);color:#7a5b12;padding:6px 10px;border-radius:999px;font-weight:700;}
+
+  /* ---------- Section dividers ---------- */
+  .section-title{display:flex;align-items:center;gap:10px;margin:34px 0 14px;}
+  .section-title h2{font-family:'Baloo 2',sans-serif;font-size:20px;margin:0;color:var(--ink);}
+  .section-title .emoji{font-size:22px;}
+  .section-title::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px;}
+  .section-hint{font-size:12.5px;color:var(--ink-soft);margin:-8px 0 14px;}
+
+  /* ---------- Item card ---------- */
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:16px;margin-bottom:14px;transition:opacity .2s ease, transform .2s ease;
+    position:relative;
+  }
+  .item.done{opacity:.55;}
+  .item.done .item-head h3{text-decoration:line-through;text-decoration-color:var(--mint);}
+
+  .item-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;}
+  .check-btn{
+    flex-shrink:0;width:28px;height:28px;border-radius:50%;border:2px solid var(--mint);
+    background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    font-size:15px;color:transparent;transition:all .15s ease;margin-top:2px;
+  }
+  .check-btn.checked{background:var(--mint);color:#fff;}
+  .item-head h3{margin:0 0 2px;font-family:'Baloo 2',sans-serif;font-size:17px;}
+  .item-head .cat-note{font-size:12.5px;color:var(--ink-soft);}
+
+  .item-body{display:grid;grid-template-columns:1fr;gap:10px;}
+  @media(min-width:640px){ .item-body{grid-template-columns:1.3fr 1fr;} }
+
+  .field label{
+    display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--ink-soft);font-weight:700;margin-bottom:4px;
+  }
+  select, input[type="text"], input[type="number"]{
+    width:100%;font-family:'Nunito',sans-serif;font-size:14px;padding:9px 10px;
+    border:1px solid var(--line);border-radius:10px;background:#FCFAF3;color:var(--ink);
+  }
+  select:focus, input:focus{outline:2px solid var(--sky);outline-offset:1px;}
+
+  .model-meta{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:8px;background:var(--butter-tint);border-radius:10px;padding:8px 10px;
+  }
+  .model-price{font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;color:#7a5b12;}
+  .buy-link{
+    font-size:12.5px;font-weight:700;color:#fff;background:var(--coral);
+    padding:6px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;
+  }
+  .buy-link:hover{opacity:.9;}
+  .model-desc{font-size:12px;color:var(--ink-soft);margin-top:6px;}
+  .rot-badge{
+    display:inline-block;font-size:10.5px;font-weight:700;color:#3d6a52;background:var(--mint-tint);
+    border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle;
+  }
+
+  /* ---------- Pañales (bloques dinámicos) ---------- */
+  .diaper-row{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:16px;margin-bottom:12px;position:relative;
+  }
+  .diaper-row.done{opacity:.55;}
+  .diaper-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;
+  }
+  @media(min-width:640px){ .diaper-grid{grid-template-columns:repeat(4,1fr);} }
+  .diaper-total{
+    grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--sky-tint);border-radius:10px;padding:8px 12px;margin-top:4px;font-size:13px;
+  }
+  .diaper-total b{font-family:'IBM Plex Mono',monospace;color:#2c5468;}
+  .remove-row{
+    position:absolute;top:14px;right:14px;background:none;border:none;color:var(--ink-soft);
+    font-size:18px;cursor:pointer;line-height:1;
+  }
+  .remove-row:hover{color:var(--coral);}
+  .add-row-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    background:var(--lav-tint);color:#5c4c86;border:2px dashed var(--lav);border-radius:14px;
+    padding:12px;font-family:'Baloo 2',sans-serif;font-weight:600;font-size:14.5px;cursor:pointer;
+    margin-bottom:20px;
+  }
+  .add-row-btn:hover{background:#e6ddf3;}
+
+  /* ---------- Informe final ---------- */
+  .report-btn-wrap{margin:38px 0 18px;text-align:center;}
+  .report-btn{
+    background:var(--coral);color:#fff;border:none;border-radius:999px;padding:14px 28px;
+    font-family:'Baloo 2',sans-serif;font-weight:700;font-size:16px;cursor:pointer;
+  }
+  .report-btn:hover{opacity:.92;}
+  .report-panel{
+    display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:20px;margin-top:16px;
+  }
+  .report-panel.visible{display:block;}
+  .report-panel h3{font-family:'Baloo 2',sans-serif;margin-top:0;}
+  .report-panel table{width:100%;border-collapse:collapse;font-size:13px;}
+  .report-panel th{
+    text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;
+    color:var(--ink-soft);border-bottom:2px solid var(--line);padding:6px 8px;
+  }
+  .report-panel td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .report-empty{color:var(--ink-soft);font-size:13.5px;}
+
+  footer{margin-top:34px;font-size:12px;color:var(--ink-soft);text-align:center;}
+  footer .heart{color:var(--coral);}
+
+  @media (max-width:420px){
+    .progress-wrap{flex-wrap:wrap;justify-content:center;padding:10px;}
+    .report-panel table, .report-panel thead, .report-panel tbody, .report-panel th, .report-panel td, .report-panel tr{display:block;}
+    .report-panel thead{display:none;}
+    .report-panel tr{border-bottom:2px solid var(--line);padding:8px 0;}
+    .report-panel td{border:none;padding:2px 0;}
+    .report-panel td::before{content:attr(data-label) ": ";font-weight:700;color:var(--ink-soft);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <svg class="doodle" style="top:-6px;left:6px;width:54px;" viewBox="0 0 64 64" fill="none" stroke="#A99AC7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 40c-6 0-10-5-8-11 2-5 8-6 10-3 1-6 8-9 13-6 3-5 12-5 14 1 6-1 10 4 8 9-1 4-5 6-9 6H14z"/>
+    </svg>
+    <svg class="doodle" style="top:14px;right:8px;width:46px;" viewBox="0 0 64 64" fill="none" stroke="#8FBFA8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="32" cy="40" rx="14" ry="12"/>
+      <path d="M22 30c-2-8-1-16 3-18 3 6 3 12 2 18"/>
+      <path d="M42 30c2-8 1-16-3-18-3 6-3 12-2 18"/>
+      <circle cx="27" cy="38" r="1.6" fill="#8FBFA8"/>
+      <circle cx="37" cy="38" r="1.6" fill="#8FBFA8"/>
+    </svg>
+    <svg class="doodle" style="bottom:-2px;left:18%;width:26px;" viewBox="0 0 24 24" fill="#F0C868" stroke="none">
+      <path d="M12 1l2.9 6.9L22 9l-5.5 5 1.6 7.9L12 18l-6.1 3.9L7.5 14 2 9l7.1-1.1z"/>
+    </svg>
+    <svg class="doodle" style="top:2px;right:26%;width:20px;" viewBox="0 0 24 24" fill="#E8917B" stroke="none">
+      <path d="M12 1l2.9 6.9L22 9l-5.5 5 1.6 7.9L12 18l-6.1 3.9L7.5 14 2 9l7.1-1.1z"/>
+    </svg>
+
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);">Lista de regalos · recién nacida</div>
+    <h1>Lista de Regalos para <span class="name">Olivia</span></h1>
+    <p class="subtitle">Marca lo que ya esté reservado, elige el modelo y anota quién lo trae — así no se repite ningún regalo. 💛</p>
+
+    <div class="progress-wrap">
+      <span class="progress-label">Reservados</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-count" id="progressCount">0 / 0</span>
+    </div>
+  </header>
+
+  <!-- ================= GRANDES: DESPLAZAMIENTO ================= -->
+  <div class="section-title"><span class="emoji">🐘</span><h2>Para moverse</h2></div>
+  <div id="section-mover"></div>
+
+  <!-- ================= DESCANSO Y BAÑO ================= -->
+  <div class="section-title"><span class="emoji">🌙</span><h2>Para dormir y bañarse</h2></div>
+  <div id="section-descanso"></div>
+
+  <!-- ================= EN CASA / DÍA A DÍA ================= -->
+  <div class="section-title"><span class="emoji">🐰</span><h2>Para el día a día</h2></div>
+  <div id="section-diaadia"></div>
+
+  <!-- ================= LACTANCIA / ALIMENTACIÓN ================= -->
+  <div class="section-title"><span class="emoji">🍼</span><h2>Alimentación</h2></div>
+  <div id="section-alimentacion"></div>
+
+  <!-- ================= PAÑALES (dinámico) ================= -->
+  <div class="section-title"><span class="emoji">🧷</span><h2>Pañales</h2></div>
+  <p class="section-hint">Añade tantas líneas como queráis — útil si varias personas quieren traer pañales de tallas distintas.</p>
+  <div id="section-panales"></div>
+  <button class="add-row-btn" id="addDiaperBtn">✚ Añadir línea de pañales</button>
+
+  <!-- ================= INFORME FINAL ================= -->
+  <div class="report-btn-wrap">
+    <button class="report-btn" id="reportBtn">📋 Generar informe de lo reservado</button>
+  </div>
+  <div class="report-panel" id="reportPanel"></div>
+
+  <footer>Hecho con <span class="heart">♥</span> para la llegada de Olivia. Los precios son orientativos y pueden variar según tienda y ofertas.</footer>
+</div>
+
+<script>
+/* ===================== DATOS DE ARTÍCULOS FIJOS ===================== */
+const DATA = {
+  "section-mover":[
+    {
+      cat:"Carro (capazo + silla, mismo chasis)",
+      note:"El sistema de 2/3 piezas para desde el nacimiento — capazo y silla de paseo comparten chasis. El regalo más caro, ideal para repartir entre varias personas.",
+      models:[
+        {name:"Inglesina Aptica XT Duo", price:"650–1.000 € aprox.", desc:"Incluye chasis, capazo Open Up y asiento All Season. Suspensión independiente Adaptive Cruise en las 4 ruedas para cualquier terreno.", link:"https://www.amazon.es/s?k=Inglesina+Aptica+XT+Duo"},
+        {name:"Bugaboo Fox 5", price:"900–1.300 € aprox.", desc:"El todoterreno de Bugaboo: suspensión completa, ruedas grandes y plegado con una sola mano. Incluye capazo.", link:"https://www.amazon.es/s?k=Bugaboo+Fox+5"},
+        {name:"Joolz Day 5 (dúo)", price:"1.100–1.300 € aprox.", desc:"Diseño escandinavo y plegado muy compacto, con capazo y silla en el mismo pack.", link:"https://www.amazon.es/s?k=Joolz+Day+5+duo"}
+      ]
+    },
+    {
+      cat:"Silla de paseo (suelta, chasis ligero)",
+      note:"Chasis más ligero y compacto para el día a día una vez Olivia ya no necesita el capazo.",
+      models:[
+        {name:"Inglesina Maior", price:"280–330 € aprox.", desc:"Ligera (7,9 kg) pero con asiento y ruedas grandes con suspensión; se abre y cierra con una mano.", link:"https://www.amazon.es/s?k=Inglesina+Maior"},
+        {name:"Bugaboo Butterfly 2", price:"430–530 € aprox.", desc:"Ultracompacta: se pliega en un segundo y cabe como equipaje de mano en avión.", link:"https://www.amazon.es/s?k=Bugaboo+Butterfly+2"},
+        {name:"Maxi-Cosi Lara2", price:"150–400 € aprox.", desc:"La silla de paseo más vendida en España; plegado automático a una mano.", link:"https://www.amazon.es/s?k=Maxi-Cosi+Lara2"}
+      ]
+    },
+    {
+      cat:"Silla de coche (grupo 0+ / i-Size)",
+      note:"Imprescindible desde el primer viaje a casa desde el hospital. Se ha priorizado que giren 360° para facilitar meter y sacar a Olivia.",
+      models:[
+        {name:"Britax Römer Dualfix Pro 360º i-Size", price:"~460 € aprox.", desc:"Giro 360°, a contramarcha desde el nacimiento hasta los 4 años. Marca alemana de referencia en seguridad infantil.", link:"https://www.amazon.es/s?k=Britax+Romer+Dualfix+Pro+360"},
+        {name:"Cybex Sirona Gi i-Size", price:"400–600 € aprox.", desc:"Giratoria 360°, de las mejores en relación calidad-precio dentro del segmento premium.", link:"https://www.amazon.es/s?k=Cybex+Sirona+Gi+i-Size"},
+        {name:"Maxi-Cosi CabrioFix", price:"150–220 € aprox.", desc:"No gira, pero es la opción clásica y ligera para los primeros meses (grupo 0+) — buena como segunda silla económica.", link:"https://www.amazon.es/s?k=Maxi-Cosi+CabrioFix"}
+      ]
+    },
+    {
+      cat:"Mochila portabebé ergonómica",
+      note:"Para tener las manos libres en casa y en paseos cortos.",
+      models:[
+        {name:"Manduca XT", price:"120–150 € aprox.", desc:"Algodón orgánico, 3 posiciones de porteo, muy buena relación calidad-precio.", link:"https://www.amazon.es/s?k=Manduca+XT+mochila+portabebe"},
+        {name:"Ergobaby Embrace", price:"100–130 € aprox.", desc:"Pensada para recién nacido, tejido suave tipo muselina, ideal para climas cálidos.", link:"https://www.amazon.es/s?k=Ergobaby+Embrace"},
+        {name:"Kinderkraft Nino", price:"50–70 € aprox.", desc:"Opción económica para empezar a portear sin gran inversión.", link:"https://www.amazon.es/s?k=Kinderkraft+Nino+mochila"}
+      ]
+    }
+  ],
+  "section-descanso":[
+    {
+      cat:"Cuna de colecho",
+      note:"Para tener a Olivia cerca por la noche sin compartir cama.",
+      models:[
+        {name:"Chicco Next2Me Essential", price:"200–280 € aprox.", desc:"El modelo más equilibrado de las comparativas: altura regulable, buena ventilación y fácil de fijar a la cama.", link:"https://www.amazon.es/s?k=Chicco+Next2Me+Essential"},
+        {name:"Kinderkraft Neste Up", price:"100–150 € aprox.", desc:"2 en 1: cuna de colecho y cuna de viaje, con bolsa incluida — útil si vais a viajar los primeros meses.", link:"https://www.amazon.es/s?k=Kinderkraft+Neste+Up"},
+        {name:"Bebeconfort Zina", price:"150–200 € aprox.", desc:"Muy práctica, con opción de inclinación, sin dispararse de precio.", link:"https://www.amazon.es/s?k=Bebeconfort+Zina+cuna+colecho"}
+      ]
+    },
+    {
+      cat:"Bañera para bebé",
+      note:"Desde que cae el cordón umbilical y el pediatra da el visto bueno para el primer baño.",
+      models:[
+        {name:"Stokke Flexi Bath", price:"60–90 € aprox.", desc:"Diseño plegable y elegante, se adapta al crecimiento del bebé y ocupa poco al guardarla.", link:"https://www.amazon.es/s?k=Stokke+Flexi+Bath"},
+        {name:"Chicco Cuddle & Bubble", price:"60–80 € aprox.", desc:"Bañera con cambiador incorporado y plegable — muy práctica para pisos pequeños.", link:"https://www.amazon.es/s?k=Chicco+Cuddle+%26+Bubble+banera"},
+        {name:"Jané Flip", price:"80–110 € aprox.", desc:"Bañera con cambiador incorporado y plegable, muy buena relación calidad-precio.", link:"https://www.amazon.es/s?k=Jane+Flip+banera+cambiador"}
+      ]
+    }
+  ],
+  "section-diaadia":[
+    {
+      cat:"Hamaca de bebé",
+      note:"Un sitio seguro para las siestas cortas y los ratos de juego mientras hay manos ocupadas.",
+      models:[
+        {name:"Babymoov", price:"60–90 € aprox.", desc:"Buena calidad a precio ajustado — de las opciones favoritas cuando no se quiere gastar de más.", link:"https://www.amazon.es/s?k=Babymoov+hamaca+bebe"},
+        {name:"Lionelo Olivia (eléctrica)", price:"70–100 € aprox.", desc:"¡Con el mismo nombre que la peque! Hamaca eléctrica con 4 velocidades y 13 melodías.", link:"https://www.amazon.es/s?k=Lionelo+Olivia+hamaca"},
+        {name:"Fisher-Price Confort y Diversión", price:"40–60 € aprox.", desc:"Sencilla, ligera y con arco de juegos — un clásico asequible.", link:"https://www.amazon.es/s?k=Fisher-Price+hamaca+confort+y+diversion"}
+      ]
+    },
+    {
+      cat:"Trona evolutiva",
+      note:"Para cuando empiece la alimentación complementaria, sobre los 6 meses.",
+      models:[
+        {name:"Stokke Tripp Trapp", price:"200–250 € aprox.", desc:"La trona evolutiva de referencia — crece con el niño desde bebé hasta la edad adulta.", link:"https://www.amazon.es/s?k=Stokke+Tripp+Trapp"},
+        {name:"IKEA Antilop", price:"20–25 € aprox.", desc:"La opción económica de siempre: sencilla, fácil de limpiar y muy resistente.", link:"https://www.ikea.com/es/es/search/?q=antilop"}
+      ]
+    }
+  ],
+  "section-alimentacion":[
+    {
+      cat:"Esterilizador de biberones",
+      note:"Muy usado durante los primeros meses si se da biberón (fórmula o leche extraída).",
+      models:[
+        {name:"Chicco Esterilizador Eléctrico", price:"~46 € aprox.", desc:"3 configuraciones para biberones, sacaleches y chupetes — esteriliza en unos 5 minutos.", link:"https://www.amazon.es/s?k=Chicco+Esterilizador+Electrico"},
+        {name:"Philips Avent (vapor microondas)", price:"20–30 € aprox.", desc:"Compacto y económico, apto para microondas — ideal si el espacio es limitado.", link:"https://www.amazon.es/s?k=Philips+Avent+esterilizador+microondas"}
+      ]
+    },
+    {
+      cat:"Sacaleches eléctrico",
+      note:"Para quien vaya a extraerse leche de forma regular.",
+      models:[
+        {name:"Philips Avent Confort Single", price:"50–70 € aprox.", desc:"Fiable, sencillo y con muy buena relación calidad-precio para uso diario.", link:"https://www.amazon.es/s?k=Philips+Avent+Confort+Single+sacaleches"},
+        {name:"Medela Swing Flex", price:"150–180 € aprox.", desc:"Embudo flexible que se adapta mejor al pecho — opción premium muy recomendada por matronas.", link:"https://www.amazon.es/s?k=Medela+Swing+Flex"}
+      ]
+    }
+  ]
+};
+
+/* Unidades aproximadas por paquete estándar, según marca y talla (editable por el usuario) */
+const DIAPER_UNITS = {
+  dodot:  {"0":30, "1":50, "2":56, "3":50, "4":44, "5":42, "6":40},
+  lupilu: {"0":30, "1":44, "2":56, "3":56, "4":50, "5":50, "6":44},
+  otra:   {"0":30, "1":48, "2":50, "3":48, "4":44, "5":42, "6":40}
+};
+const DIAPER_BRAND_LABEL = {dodot:"Dodot", lupilu:"Lupilu (Lidl)", otra:"Otra marca"};
+
+function el(tag, cls, html){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+let itemCounter = 0;
+const state = {};        // itemId -> {type:'gift', checked, modelIndex, buyer, cat}
+let diaperCounter = 0;
+const diaperState = {};  // rowId -> {type:'diaper', checked, size, brand, packs, unitsPerPack, buyer}
+
+/* ===================== ARTÍCULOS FIJOS ===================== */
+function buildItem(sectionId, itemData){
+  const id = "item_" + (itemCounter++);
+  state[id] = {type:"gift", checked:false, modelIndex:0, buyer:"", cat:itemData.cat, models:itemData.models};
+
+  const card = el("div","item");
+  card.id = id;
+
+  const head = el("div","item-head");
+  const btn = el("button","check-btn","✓");
+  btn.setAttribute("aria-label","Marcar como reservado");
+  btn.onclick = () => {
+    state[id].checked = !state[id].checked;
+    btn.classList.toggle("checked", state[id].checked);
+    card.classList.toggle("done", state[id].checked);
+    updateProgress();
+  };
+  const titles = el("div");
+  titles.appendChild(el("h3", null, itemData.cat));
+  titles.appendChild(el("div","cat-note", itemData.note || ""));
+  head.appendChild(btn);
+  head.appendChild(titles);
+  card.appendChild(head);
+
+  const body = el("div","item-body");
+
+  const modelField = el("div","field");
+  modelField.appendChild(el("label", null, "Modelo recomendado"));
+  const select = el("select");
+  itemData.models.forEach((m,i) => {
+    const opt = el("option", null, m.name);
+    opt.value = i;
+    select.appendChild(opt);
+  });
+  modelField.appendChild(select);
+
+  const meta = el("div","model-meta");
+  const price = el("span","model-price","");
+  const link = el("a","buy-link","Comprar ↗");
+  link.target = "_blank"; link.rel = "noopener";
+  meta.appendChild(price);
+  meta.appendChild(link);
+  modelField.appendChild(meta);
+  const desc = el("div","model-desc","");
+  modelField.appendChild(desc);
+
+  function refreshModel(){
+    const m = itemData.models[select.value];
+    price.textContent = m.price;
+    link.href = m.link;
+    desc.textContent = m.desc;
+    state[id].modelIndex = Number(select.value);
+  }
+  select.onchange = refreshModel;
+  refreshModel();
+
+  const buyerField = el("div","field");
+  buyerField.appendChild(el("label", null, "¿Quién lo trae?"));
+  const buyerInput = el("input");
+  buyerInput.type = "text";
+  buyerInput.placeholder = "Nombre (ej. Gertrudis, los abuelos...)";
+  buyerInput.oninput = () => { state[id].buyer = buyerInput.value; };
+  buyerField.appendChild(buyerInput);
+
+  body.appendChild(modelField);
+  body.appendChild(buyerField);
+  card.appendChild(body);
+
+  document.getElementById(sectionId).appendChild(card);
+}
+
+Object.keys(DATA).forEach(sectionId => {
+  DATA[sectionId].forEach(itemData => buildItem(sectionId, itemData));
+});
+
+/* ===================== PAÑALES (bloques dinámicos) ===================== */
+function addDiaperRow(){
+  const id = "diaper_" + (diaperCounter++);
+  diaperState[id] = {type:"diaper", checked:false, size:"1", brand:"dodot", packs:1, unitsPerPack:DIAPER_UNITS.dodot["1"], buyer:""};
+
+  const row = el("div","diaper-row");
+  row.id = id;
+
+  const removeBtn = el("button","remove-row","✕");
+  removeBtn.setAttribute("aria-label","Eliminar esta línea");
+  removeBtn.onclick = () => { row.remove(); delete diaperState[id]; updateProgress(); };
+  row.appendChild(removeBtn);
+
+  const head = el("div","item-head");
+  const btn = el("button","check-btn","✓");
+  btn.setAttribute("aria-label","Marcar como reservado");
+  btn.onclick = () => {
+    diaperState[id].checked = !diaperState[id].checked;
+    btn.classList.toggle("checked", diaperState[id].checked);
+    row.classList.toggle("done", diaperState[id].checked);
+    updateProgress();
+  };
+  const titles = el("div");
+  titles.appendChild(el("h3", null, "Pañales"));
+  titles.appendChild(el("div","cat-note","Indica talla, marca y número de paquetes."));
+  head.appendChild(btn);
+  head.appendChild(titles);
+  row.appendChild(head);
+
+  const grid = el("div","diaper-grid");
+
+  // Talla
+  const sizeField = el("div","field");
+  sizeField.appendChild(el("label", null, "Talla"));
+  const sizeSelect = el("select");
+  ["0","1","2","3","4","5","6"].forEach(s => {
+    const opt = el("option", null, "Talla " + s);
+    opt.value = s;
+    sizeSelect.appendChild(opt);
+  });
+  sizeSelect.value = "1";
+  sizeField.appendChild(sizeSelect);
+  grid.appendChild(sizeField);
+
+  // Marca
+  const brandField = el("div","field");
+  brandField.appendChild(el("label", null, "Marca"));
+  const brandSelect = el("select");
+  Object.keys(DIAPER_BRAND_LABEL).forEach(b => {
+    const opt = el("option", null, DIAPER_BRAND_LABEL[b]);
+    opt.value = b;
+    brandSelect.appendChild(opt);
+  });
+  brandField.appendChild(brandSelect);
+  grid.appendChild(brandField);
+
+  // Nº de paquetes
+  const packsField = el("div","field");
+  packsField.appendChild(el("label", null, "Nº de paquetes"));
+  const packsInput = el("input");
+  packsInput.type = "number"; packsInput.min = "1"; packsInput.value = "1";
+  packsField.appendChild(packsInput);
+  grid.appendChild(packsField);
+
+  // Uds por paquete (auto, editable)
+  const unitsField = el("div","field");
+  unitsField.appendChild(el("label", null, "Uds. por paquete"));
+  const unitsInput = el("input");
+  unitsInput.type = "number"; unitsInput.min = "1"; unitsInput.value = DIAPER_UNITS.dodot["1"];
+  unitsField.appendChild(unitsInput);
+  grid.appendChild(unitsField);
+
+  // Total calculado
+  const totalWrap = el("div","diaper-total");
+  const totalText = el("span", null, "Total estimado");
+  const totalValue = el("b", null, "");
+  totalWrap.appendChild(totalText);
+  totalWrap.appendChild(totalValue);
+  grid.appendChild(totalWrap);
+
+  // Quién lo trae
+  const buyerField = el("div","field");
+  buyerField.style.gridColumn = "1/-1";
+  buyerField.appendChild(el("label", null, "¿Quién lo trae?"));
+  const buyerInput = el("input");
+  buyerInput.type = "text";
+  buyerInput.placeholder = "Nombre (ej. tíos, compañeros de trabajo...)";
+  buyerField.appendChild(buyerInput);
+  grid.appendChild(buyerField);
+
+  row.appendChild(grid);
+  document.getElementById("section-panales").appendChild(row);
+
+  function refreshTotal(){
+    const packs = Math.max(1, parseInt(packsInput.value) || 1);
+    const units = Math.max(1, parseInt(unitsInput.value) || 1);
+    diaperState[id].size = sizeSelect.value;
+    diaperState[id].brand = brandSelect.value;
+    diaperState[id].packs = packs;
+    diaperState[id].unitsPerPack = units;
+    totalValue.textContent = (packs * units) + " pañales (" + packs + " paquete" + (packs>1?"s":"") + " × " + units + ")";
+  }
+
+  sizeSelect.onchange = () => {
+    unitsInput.value = DIAPER_UNITS[brandSelect.value][sizeSelect.value];
+    refreshTotal();
+  };
+  brandSelect.onchange = () => {
+    unitsInput.value = DIAPER_UNITS[brandSelect.value][sizeSelect.value];
+    refreshTotal();
+  };
+  packsInput.oninput = refreshTotal;
+  unitsInput.oninput = refreshTotal;
+  buyerInput.oninput = () => { diaperState[id].buyer = buyerInput.value; };
+
+  refreshTotal();
+}
+
+document.getElementById("addDiaperBtn").onclick = () => { addDiaperRow(); updateProgress(); };
+addDiaperRow(); // primera línea ya visible
+
+/* ===================== PROGRESO ===================== */
+function updateProgress(){
+  const giftIds = Object.keys(state);
+  const diaperIds = Object.keys(diaperState);
+  const total = giftIds.length + diaperIds.length;
+  const done = giftIds.filter(id => state[id].checked).length
+             + diaperIds.filter(id => diaperState[id].checked).length;
+  document.getElementById("progressCount").textContent = done + " / " + total;
+  document.getElementById("progressFill").style.width = (total ? (done/total*100) : 0) + "%";
+}
+updateProgress();
+
+/* ===================== INFORME FINAL ===================== */
+document.getElementById("reportBtn").onclick = () => {
+  const panel = document.getElementById("reportPanel");
+  const giftRows = Object.values(state).filter(s => s.checked);
+  const diaperRows = Object.values(diaperState).filter(s => s.checked);
+
+  if(giftRows.length === 0 && diaperRows.length === 0){
+    panel.innerHTML = "<h3>📋 Informe de regalos reservados</h3><p class='report-empty'>Todavía no hay nada marcado como reservado.</p>";
+    panel.classList.add("visible");
+    return;
+  }
+
+  let rowsHtml = "";
+  giftRows.forEach(r => {
+    const model = r.models[r.modelIndex];
+    rowsHtml += "<tr>"
+      + "<td data-label='Elemento'>" + r.cat + "</td>"
+      + "<td data-label='Marca / modelo'>" + model.name + "</td>"
+      + "<td data-label='Quién lo trae'>" + (r.buyer || "—") + "</td>"
+      + "<td data-label='Cantidad'>1 ud. (" + model.price + ")</td>"
+      + "</tr>";
+  });
+  diaperRows.forEach(r => {
+    rowsHtml += "<tr>"
+      + "<td data-label='Elemento'>Pañales talla " + r.size + "</td>"
+      + "<td data-label='Marca / modelo'>" + DIAPER_BRAND_LABEL[r.brand] + "</td>"
+      + "<td data-label='Quién lo trae'>" + (r.buyer || "—") + "</td>"
+      + "<td data-label='Cantidad'>" + r.packs + " paquete" + (r.packs>1?"s":"") + " (~" + (r.packs*r.unitsPerPack) + " uds.)</td>"
+      + "</tr>";
+  });
+
+  panel.innerHTML = "<h3>📋 Informe de regalos reservados</h3>"
+    + "<table><thead><tr><th>Elemento</th><th>Marca / modelo</th><th>Quién lo trae</th><th>Cantidad</th></tr></thead>"
+    + "<tbody>" + rowsHtml + "</tbody></table>";
+  panel.classList.add("visible");
+  panel.scrollIntoView({behavior:"smooth", block:"start"});
+};
+</script>
+</body>
+</html>
